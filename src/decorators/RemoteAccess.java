@@ -1,10 +1,10 @@
 package decorators;
 
-import types.Device;
+import types.IDevice;
 import types.Operation;
 
-public class RemoteAccessDecorator extends DeviceDecorator{
-    public RemoteAccessDecorator(Device device) {
+public class RemoteAccess extends Device {
+    public RemoteAccess(IDevice device) {
         super(device);
     }
 

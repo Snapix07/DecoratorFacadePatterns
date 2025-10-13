@@ -1,10 +1,10 @@
 package devices;
 
-import types.Device;
+import types.IDevice;
 import types.Operation;
 
-public class MusicSystem implements Device {
-
+public class MusicSystem implements IDevice {
+    private boolean isOn = false;
     @Override
     public void operate(Operation operation) {
         switch (operation) {
@@ -14,14 +14,21 @@ public class MusicSystem implements Device {
         }
     }
 
+    @Override
+    public Boolean isOn() {
+        return isOn;
+    }
+
     private void play(){
-        System.out.println("Music playing");
+        System.out.println(isOn ?  "Music is already playing": "Music is playing");
+        isOn = true;
     }
     private void off(){
-        System.out.println("Music turned off");
+        System.out.println(!isOn ? "Music is already turned off":"Music turned off");
+        isOn = false;
     }
     private void partyMode() {
-        System.out.println("Music volume set to high for party mode!");
+        System.out.println( isOn?"Music volume set to high for party mode!": "Turn on device before party mode!");
     }
 
     @Override

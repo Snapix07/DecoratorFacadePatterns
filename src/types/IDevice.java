@@ -1,5 +1,6 @@
 package types;
 
-public interface Device {
+public interface IDevice {
     void operate(Operation operation);
+    Boolean isOn();
 }

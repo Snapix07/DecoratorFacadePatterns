@@ -1,10 +1,10 @@
 package decorators;
 
-import types.Device;
+import types.IDevice;
 import types.Operation;
 
-public class EnergySavingDecorator extends DeviceDecorator{
-    public EnergySavingDecorator(Device device) {
+public class EnergySaving extends Device {
+    public EnergySaving(IDevice device) {
         super(device);
     }
 

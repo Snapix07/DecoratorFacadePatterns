@@ -1,9 +1,9 @@
 package devices;
 
-import types.Device;
+import types.IDevice;
 import types.Operation;
 
-public class Thermostat implements Device {
+public class Thermostat implements IDevice {
 
     @Override
     public void operate(Operation operation) {
@@ -13,6 +13,12 @@ public class Thermostat implements Device {
         }
 
     }
+
+    @Override
+    public Boolean isOn() {
+        return null;
+    }
+
     private void heat(){
         System.out.println("Thermostat increases the temperature");
     }

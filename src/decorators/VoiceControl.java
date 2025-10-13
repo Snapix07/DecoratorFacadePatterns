@@ -1,10 +1,10 @@
 package decorators;
 
-import types.Device;
+import types.IDevice;
 import types.Operation;
 
-public class VoiceControlDecorator extends DeviceDecorator{
-    public VoiceControlDecorator(Device device) {
+public class VoiceControl extends Device {
+    public VoiceControl(IDevice device) {
         super(device);
     }
 

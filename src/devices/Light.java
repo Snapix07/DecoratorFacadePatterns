@@ -1,10 +1,10 @@
 package devices;
 
-import types.Device;
+import types.IDevice;
 import types.Operation;
 
-public class Light implements Device {
-
+public class Light implements IDevice {
+    private boolean isOn = false;
     @Override
     public void operate(Operation operation) {
         switch (operation) {
@@ -15,14 +15,31 @@ public class Light implements Device {
 
 
     }
+
+    @Override
+    public Boolean isOn() {
+        return isOn;
+    }
+
     private void on(){
-        System.out.println("Light turned on");
+        System.out.println(
+                isOn ?
+                "Light already turned on" : "Light turned on"
+        );
+        isOn = true;
     }
     private void off(){
-        System.out.println("Light turned off");
+
+        System.out.println(
+                !isOn ?
+                "Light already turned off"
+                : "Light turned off");
     }
     private void partyMode() {
-        System.out.println("Light set to dim effect for party mode!");
+        System.out.println(
+                isOn ?
+                "Light set to dim effect for party mode!"
+                : "Turn on device before party mode!");
     }
 
     @Override
