@@ -1,36 +1,61 @@
 package devices;
 
 import types.IDevice;
-import types.Operation;
+import java.util.ArrayList;
+import java.util.List;
 
 public class SecurityCamera implements IDevice {
+    private final String name;
     private boolean isOn = false;
-    @Override
-    public void operate(Operation operation) {
-        switch(operation){
-            case ON -> record();
-            case OFF-> stop();
-        }
 
+    public SecurityCamera(String name) {
+        this.name = name;
     }
 
     @Override
-    public Boolean isOn() {
+    public void turnOn() {
+        if (!isOn) {
+            System.out.println(name + " is now ON");
+            this.isOn = true;
+        }
+    }
+
+    @Override
+    public void turnOff() {
+        if (isOn) {
+            System.out.println(name + " is now OFF");
+            this.isOn = false;
+        }
+    }
+
+    @Override
+    public void setOn(boolean on) {
+        this.isOn = on;
+        System.out.println(name + " state set to " + (on ? "ON" : "OFF"));
+    }
+
+    @Override
+    public String getBaseType() {
+        return "SecurityCamera";
+    }
+
+    @Override
+    public boolean isOn() {
         return isOn;
     }
 
-    private void record(){
-        System.out.println(isOn ?  "Security camera already started recording": "Security camera start recording");
-        isOn = true;
+    @Override
+    public String getName() {
+        return name;
     }
 
-    private void stop(){
-        System.out.println(!isOn?"Security camera already stopped recording" : "Security camera stop recording");
-        isOn = false;
+    @Override
+    public List<String> getDecorators() {
+        return new ArrayList<>();
     }
 
     @Override
     public String toString() {
-        return "SecurityCamera";
+        return name + " (SecurityCamera)";
     }
 }

@@ -1,27 +1,34 @@
 package decorators;
 
+import types.DeviceDecorator;
 import types.IDevice;
-import types.Operation;
+import java.util.List;
 
-public class VoiceControl extends Device {
-    public VoiceControl(IDevice device) {
-        super(device);
+public class VoiceControl extends DeviceDecorator {
+
+    public VoiceControl(IDevice decoratedDevice) {
+        super(decoratedDevice);
+    }
+
+
+    private void enableVoiceControl() {
+        System.out.println("VoiceControl enabled for " + decoratedDevice.getName());
     }
 
     @Override
-    public void operate(Operation operation) {
-        super.operate(operation);
-        switch (operation) {
-            case ON -> enableVoiceControl();
-            case OFF -> disableVoiceControl();
-        }
-
+    public List<String> getDecorators() {
+        List<String> decorators = decoratedDevice.getDecorators();
+        decorators.add("VoiceControl");
+        return decorators;
     }
 
-    private void enableVoiceControl() {
-        System.out.println("VoiceControl enable for " + device.toString());
+    @Override
+    public String getBaseType() {
+        return decoratedDevice.getBaseType();
     }
-    private void disableVoiceControl() {
-        System.out.println("VoiceControl disable for " + device.toString());
+
+    @Override
+    public String toString() {
+        return super.toString() + " [VoiceControl]";
     }
 }

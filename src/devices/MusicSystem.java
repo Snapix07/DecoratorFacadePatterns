@@ -1,38 +1,65 @@
 package devices;
 
 import types.IDevice;
-import types.Operation;
+import java.util.ArrayList;
+import java.util.List;
 
 public class MusicSystem implements IDevice {
+    private final String name;
     private boolean isOn = false;
+
+    public MusicSystem(String name) {
+        this.name = name;
+    }
+
     @Override
-    public void operate(Operation operation) {
-        switch (operation) {
-            case ON -> play();
-            case OFF -> off();
-            case PARTY_MODE -> partyMode();
+    public void turnOn() {
+        if (!isOn) {
+            System.out.println(name + " is now ON");
+            this.isOn = true;
+        }
+    }
+    public void showVolume(){
+        System.out.println();
+    }
+
+    @Override
+    public void turnOff() {
+        if (isOn) {
+            System.out.println(name + " is now OFF");
+            this.isOn = false;
         }
     }
 
     @Override
-    public Boolean isOn() {
+    public void setOn(boolean on) {
+        this.isOn = on;
+        System.out.println(name + " state set to " + (on ? "ON" : "OFF"));
+    }
+
+    @Override
+    public String getBaseType() {
+        return "MusicSystem";
+    }
+
+    @Override
+    public boolean isOn() {
         return isOn;
     }
 
-    private void play(){
-        System.out.println(isOn ?  "Music is already playing": "Music is playing");
-        isOn = true;
+    @Override
+    public String getName() {
+        return name;
     }
-    private void off(){
-        System.out.println(!isOn ? "Music is already turned off":"Music turned off");
-        isOn = false;
-    }
-    private void partyMode() {
-        System.out.println( isOn?"Music volume set to high for party mode!": "Turn on device before party mode!");
+
+    @Override
+    public List<String> getDecorators() {
+        return new ArrayList<>();
     }
 
     @Override
     public String toString() {
-        return "MusicSystem";
+        return name + " (MusicSystem)";
     }
+
 }

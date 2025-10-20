@@ -1,43 +1,46 @@
+import cli.HomeAutomationCLI;
+import data.StorageManager;
+import types.DeviceDescriptor;
+import factory.DeviceFactory;
+import types.IDevice;
 import decorators.EnergySaving;
 import decorators.RemoteAccess;
 import decorators.VoiceControl;
-import devices.Light;
-import devices.MusicSystem;
-import devices.SecurityCamera;
-import devices.Thermostat;
-import facade.HomeAutomation;
-import types.Operation;
 
+import java.io.IOException;
+import java.net.URISyntaxException;
+import java.util.ArrayList;
+import java.util.List;
 
 public class Main {
-    public static void main(String[] args) {
-        // With Facade
-        HomeAutomation home = new HomeAutomation();
-        home.activateNightMode();
-        home.startPartyMode();
-        home.leaveHome();
+    public static void main(String[] args) throws IOException, URISyntaxException {
+        DeviceFactory deviceFactory = new DeviceFactory();
+        StorageManager storageManager = new StorageManager();
 
-//        // devices
-//        Light light = new Light();
-//        MusicSystem musicSystem = new MusicSystem();
-//        Thermostat thermostat = new Thermostat();
-//        SecurityCamera securityCamera = new SecurityCamera();
-//
-//        // decorators
-//        EnergySaving energySavingMusic = new EnergySaving(musicSystem);
-//        RemoteAccess remoteAccessThermostat = new RemoteAccess(thermostat);
-//        VoiceControl voiceControlLight = new VoiceControl(light);
-//
-//        //1 wrap
-//        energySavingMusic.operate(Operation.ON);
-//        remoteAccessThermostat.operate(Operation.ON);
-//        voiceControlLight.operate(Operation.ON);
-//
-//        // multiple wrap
-//        EnergySaving multipleDecorator = new EnergySaving(new RemoteAccess(new VoiceControl(securityCamera)));
-//        multipleDecorator.operate(Operation.ON);
+        List<DeviceDescriptor> descriptors = storageManager.load();
+        List<IDevice> devices = new ArrayList<>();
+
+        for (DeviceDescriptor desc : descriptors) {
+            IDevice device = deviceFactory.createDevice(desc.type, desc.name);
+            device.setOn(desc.isOn);
 
 
+            if (desc.decorators != null) {
+                for (String dec : desc.decorators) {
+                    switch (dec) {
+                        case "EnergySaving" -> device = new EnergySaving(device);
+                        case "VoiceControl" -> device = new VoiceControl(device);
+                        case "RemoteAccess" -> device = new RemoteAccess(device);
+                        default -> System.out.println(
+                                "Unknown decorator '" + dec + "' for device " + device.getName());
+                    }
+                }
+            }
+            devices.add(device);
+        }
 
+
+        HomeAutomationCLI cli = new HomeAutomationCLI(devices, storageManager, deviceFactory);
+        cli.run();
     }
 }

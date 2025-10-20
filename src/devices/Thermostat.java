@@ -1,33 +1,61 @@
 package devices;
 
 import types.IDevice;
-import types.Operation;
+import java.util.ArrayList;
+import java.util.List;
 
 public class Thermostat implements IDevice {
+    private final String name;
+    private boolean isOn = false;
+
+    public Thermostat(String name) {
+        this.name = name;
+    }
 
     @Override
-    public void operate(Operation operation) {
-        switch (operation) {
-            case HEAT -> heat();
-            case COOL -> cool();
+    public void turnOn() {
+        if (!isOn) {
+            System.out.println(name + " is now ON");
+            this.isOn = true;
         }
-
     }
 
     @Override
-    public Boolean isOn() {
-        return null;
+    public void turnOff() {
+        if (isOn) {
+            System.out.println(name + " is now OFF");
+            this.isOn = false;
+        }
     }
 
-    private void heat(){
-        System.out.println("Thermostat increases the temperature");
+    @Override
+    public void setOn(boolean on) {
+        this.isOn = on;
+        System.out.println(name + " state set to " + (on ? "ON" : "OFF"));
     }
-    private void cool(){
-        System.out.println("Thermostat decreases the temperature");
+
+    @Override
+    public String getBaseType() {
+        return "Thermostat";
+    }
+
+    @Override
+    public boolean isOn() {
+        return isOn;
+    }
+
+    @Override
+    public String getName() {
+        return name;
+    }
+
+    @Override
+    public List<String> getDecorators() {
+        return new ArrayList<>();
     }
 
     @Override
     public String toString() {
-        return "Thermostat";
+        return name + " (Thermostat)";
     }
 }

@@ -1,28 +1,34 @@
 package decorators;
 
+import types.DeviceDecorator;
 import types.IDevice;
-import types.Operation;
+import java.util.List;
 
-public class EnergySaving extends Device {
-    public EnergySaving(IDevice device) {
-        super(device);
+public class EnergySaving extends DeviceDecorator {
+
+    public EnergySaving(IDevice decoratedDevice) {
+        super(decoratedDevice);
+    }
+
+
+    private void enableEnergySaving() {
+        System.out.println("EnergySaving enabled for " + decoratedDevice.getName());
     }
 
     @Override
-    public void operate(Operation operation) {
-        super.operate(operation);
-        switch(operation){
-            case ON -> enableEnergySaving();
-            case OFF -> disableEnergySaving();
-        }
-
+    public List<String> getDecorators() {
+        List<String> decorators = decoratedDevice.getDecorators();
+        decorators.add("EnergySaving");
+        return decorators;
     }
 
-    private void enableEnergySaving(){
-        System.out.println("Energy saving is enabled for " + device.toString());
-
+    @Override
+    public String getBaseType() {
+        return decoratedDevice.getBaseType();
     }
-    private void disableEnergySaving(){
-        System.out.println("Energy saving is disabled for " + device.toString() );
+
+    @Override
+    public String toString() {
+        return super.toString() + " [EnergySaving]";
     }
 }

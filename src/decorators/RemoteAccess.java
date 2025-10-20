@@ -1,22 +1,34 @@
 package decorators;
 
+import types.DeviceDecorator;
 import types.IDevice;
-import types.Operation;
+import java.util.List;
 
-public class RemoteAccess extends Device {
-    public RemoteAccess(IDevice device) {
-        super(device);
+public class RemoteAccess extends DeviceDecorator {
+
+    public RemoteAccess(IDevice decoratedDevice) {
+        super(decoratedDevice);
+    }
+
+
+    private void enableRemoteAccess() {
+        System.out.println("RemoteAccess enabled for " + decoratedDevice.getName());
     }
 
     @Override
-    public void operate(Operation operation) {
-        super.operate(operation);
-        switch (operation) {
-            case ON -> remoteAccess();
-        }
+    public List<String> getDecorators() {
+        List<String> decorators = decoratedDevice.getDecorators();
+        decorators.add("RemoteAccess");
+        return decorators;
     }
 
-    private void remoteAccess() {
-        System.out.println("remote access enabled for " + device.toString());
+    @Override
+    public String getBaseType() {
+        return decoratedDevice.getBaseType();
+    }
+
+    @Override
+    public String toString() {
+        return super.toString() + " [RemoteAccess]";
     }
 }
